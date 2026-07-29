@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="oAuth2.AuthServer/oAuth2.AuthServer.csproj" />
+  <Project Path="oAuth2.Client/oAuth2.Client.csproj" />
+</Solution>
