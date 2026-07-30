@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Cqrs.Api/Cqrs.Api.csproj" />
+    <Project Path="src/Cqrs.Application/Cqrs.Application.csproj" />
+    <Project Path="src/Cqrs.Core/Cqrs.Core.csproj" />
+  </Folder>
+</Solution>
