@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ModularMonolith.Shared\ModularMonolith.Shared.csproj" />
+    <ProjectReference Include="..\Modules\ModularMonolith.Catalog\ModularMonolith.Catalog.csproj" />
+    <ProjectReference Include="..\Modules\ModularMonolith.Customers\ModularMonolith.Customers.csproj" />
+    <ProjectReference Include="..\Modules\ModularMonolith.Orders\ModularMonolith.Orders.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.10" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

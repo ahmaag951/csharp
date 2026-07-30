@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ModularMonolith.App/ModularMonolith.App.csproj" />
+    <Project Path="src/ModularMonolith.Shared/ModularMonolith.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/ModularMonolith.Catalog/ModularMonolith.Catalog.csproj" />
+    <Project Path="src/Modules/ModularMonolith.Customers/ModularMonolith.Customers.csproj" />
+    <Project Path="src/Modules/ModularMonolith.Orders/ModularMonolith.Orders.csproj" />
+  </Folder>
+</Solution>
