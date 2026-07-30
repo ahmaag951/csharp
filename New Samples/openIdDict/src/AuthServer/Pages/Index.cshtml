@@ -1,0 +1,30 @@
+@page
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Authorization Server</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 60px auto; padding: 0 20px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>OpenIdDict Authorization Server</h1>
+    <p>Running on <code>https://localhost:7000</code></p>
+    <p>
+        Start the <strong>WebClient</strong> at
+        <a href="https://localhost:7001" target="_blank">https://localhost:7001</a>
+        to test the Authorization Code + PKCE flow.
+    </p>
+    <h3>Registered demo users</h3>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr><th>Username</th><th>Password</th></tr>
+        <tr><td>alice</td><td>password</td></tr>
+        <tr><td>bob</td><td>password</td></tr>
+    </table>
+</body>
+</html>

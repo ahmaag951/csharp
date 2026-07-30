@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Protected";
+}
+
+<h1>Protected Page</h1>
+<p>You are authenticated via <strong>Authorization Code + PKCE</strong>.</p>
+
+<h3>Identity Claims</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr><th>Type</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in User.Claims)
+        {
+            <tr><td>@claim.Type</td><td>@claim.Value</td></tr>
+        }
+    </tbody>
+</table>
+
+<h3>Tokens</h3>
+<p><strong>Access Token</strong></p>
+<pre style="background:#f4f4f4;padding:12px;word-break:break-all;white-space:pre-wrap;">@ViewBag.AccessToken</pre>
+
+<p><strong>ID Token</strong></p>
+<pre style="background:#f4f4f4;padding:12px;word-break:break-all;white-space:pre-wrap;">@ViewBag.IdToken</pre>
+
+<p><a href="/">← Back to Home</a></p>

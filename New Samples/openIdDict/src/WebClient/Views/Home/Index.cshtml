@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>OpenIdDict – Authorization Code + PKCE Demo</h1>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p>Welcome, <strong>@User.Identity.Name</strong>!</p>
+    <ul>
+        <li><a href="/Home/Protected">View Protected Page (tokens &amp; claims)</a></li>
+        <li><a href="/Home/Logout">Logout</a></li>
+    </ul>
+}
+else
+{
+    <p>You are not signed in.</p>
+    <p>
+        <a href="/Home/Protected">Click here to sign in</a> –
+        you will be redirected to the Authorization Server using the
+        <strong>Authorization Code + PKCE</strong> flow.
+    </p>
+    <hr />
+    <h3>How it works</h3>
+    <ol>
+        <li>This client generates a random <code>code_verifier</code> and hashes it to a <code>code_challenge</code>.</li>
+        <li>The browser is redirected to the AuthServer with the <code>code_challenge</code>.</li>
+        <li>After login the AuthServer returns an <strong>authorization code</strong>.</li>
+        <li>This client exchanges the code + <code>code_verifier</code> for tokens – the server re-hashes and compares.</li>
+        <li>Tokens are issued only when the hash matches (no client secret needed).</li>
+    </ol>
+}

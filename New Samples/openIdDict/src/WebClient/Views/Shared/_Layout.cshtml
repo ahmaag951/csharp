@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] – WebClient</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; margin: 0; }
+        nav  { background: #0078d4; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+        nav a { color: white; text-decoration: none; font-size: 15px; }
+        nav a:hover { text-decoration: underline; }
+        main { max-width: 900px; margin: 40px auto; padding: 0 24px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/Home/Protected">Protected Page</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="/Home/Logout" style="margin-left:auto">Logout (@User.Identity.Name)</a>
+        }
+    </nav>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>
