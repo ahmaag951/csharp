@@ -32,6 +32,9 @@ builder.Services.AddOpenIddict()
         options.AllowAuthorizationCodeFlow()
                .RequireProofKeyForCodeExchange();
 
+        // Declare supported scopes so OpenIddict accepts them in authorization requests
+        options.RegisterScopes("openid", "profile", "email", "api");
+
         options.AddDevelopmentEncryptionCertificate()
                .AddDevelopmentSigningCertificate();
 
