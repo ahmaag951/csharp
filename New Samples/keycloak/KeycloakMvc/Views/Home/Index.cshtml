@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Keycloak MVC Sample</h1>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p class="lead">Welcome, <strong>@User.Identity.Name</strong>!</p>
+        <div class="d-flex justify-content-center gap-2 mt-3">
+            <a asp-action="Profile" class="btn btn-info">View Claims</a>
+            <a asp-action="CallApi" class="btn btn-success">Call Protected API</a>
+            <a asp-action="Logout" class="btn btn-danger">Logout</a>
+        </div>
+    }
+    else
+    {
+        <p class="lead">You are not logged in.</p>
+        <a asp-action="Login" class="btn btn-primary btn-lg mt-2">Login with Keycloak</a>
+    }
+</div>

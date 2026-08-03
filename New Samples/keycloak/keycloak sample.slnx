@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="KeycloakApi/KeycloakApi.csproj" />
+  <Project Path="KeycloakMvc/KeycloakMvc.csproj" />
+</Solution>

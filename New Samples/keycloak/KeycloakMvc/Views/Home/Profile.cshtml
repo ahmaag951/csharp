@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<h2>Your Claims</h2>
+<table class="table table-bordered table-sm mt-3">
+    <thead class="table-dark">
+        <tr><th>Type</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in User.Claims)
+        {
+            <tr>
+                <td><code>@claim.Type</code></td>
+                <td>@claim.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
