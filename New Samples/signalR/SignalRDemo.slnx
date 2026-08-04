@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SignalRDemo.Client/SignalRDemo.Client.csproj" />
+  <Project Path="SignalRDemo.Server/SignalRDemo.Server.csproj" />
+</Solution>
