@@ -1,0 +1,38 @@
+<div class="study">
+  <h2>Study Mode</h2>
+
+  @if (error()) {
+    <div class="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p>Loading…</p>
+  } @else if (cards().length === 0) {
+    <p class="empty">No cards to study yet. Add some in the Admin panel.</p>
+  } @else {
+    <p class="progress">Card {{ index() + 1 }} of {{ cards().length }}</p>
+
+    @if (current(); as card) {
+      <div class="flip-card" [class.flipped]="flipped()" (click)="flip()">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <span class="deck-tag">{{ card.deck }}</span>
+            <div class="content">{{ card.question }}</div>
+            <div class="hint">Click the card to flip 👆</div>
+          </div>
+          <div class="flip-card-back">
+            <span class="deck-tag">{{ card.deck }}</span>
+            <div class="content">{{ card.answer }}</div>
+            <div class="hint">Click to see the question</div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="controls">
+      <button type="button" (click)="prev()" [disabled]="index() === 0">‹ Prev</button>
+      <button type="button" class="shuffle" (click)="shuffleDeck()">Shuffle</button>
+      <button type="button" (click)="next()" [disabled]="index() === cards().length - 1">Next ›</button>
+    </div>
+  }
+</div>

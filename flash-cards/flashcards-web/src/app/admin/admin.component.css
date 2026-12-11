@@ -1,0 +1,123 @@
+.admin {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h2 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #666;
+  margin-top: 0;
+}
+
+.alert {
+  background: #ffe0e0;
+  color: #a30000;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.card-form {
+  background: #f7f7fb;
+  border: 1px solid #e3e3ef;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.card-form h3 {
+  margin-top: 0;
+}
+
+.card-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.card-form textarea,
+.card-form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+button.primary {
+  background: #1a1a8c;
+  color: #fff;
+}
+
+button.secondary {
+  background: #e0e0e0;
+  color: #333;
+}
+
+button.danger {
+  background: #e53935;
+  color: #fff;
+}
+
+.cards-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cards-table th,
+.cards-table td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.row-actions button {
+  padding: 0.35rem 0.7rem;
+  background: #eee;
+}
+
+.row-actions button.danger {
+  background: #e53935;
+  color: #fff;
+}
+
+.badge {
+  background: #eef;
+  color: #1a1a8c;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.empty {
+  color: #888;
+}

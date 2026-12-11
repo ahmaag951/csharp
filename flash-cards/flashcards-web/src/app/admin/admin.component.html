@@ -1,0 +1,66 @@
+<div class="admin">
+  <h2>Admin Panel</h2>
+  <p class="subtitle">Add, edit, and delete flashcards.</p>
+
+  @if (error()) {
+    <div class="alert">{{ error() }}</div>
+  }
+
+  <form class="card-form" (ngSubmit)="save()">
+    <h3>{{ editingId ? 'Edit card' : 'Add a new card' }}</h3>
+
+    <label>
+      Question
+      <textarea name="question" [(ngModel)]="form.question" rows="2" required></textarea>
+    </label>
+
+    <label>
+      Answer
+      <textarea name="answer" [(ngModel)]="form.answer" rows="2" required></textarea>
+    </label>
+
+    <label>
+      Deck
+      <input name="deck" [(ngModel)]="form.deck" placeholder="Default" />
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="primary">{{ editingId ? 'Update' : 'Add' }}</button>
+      @if (editingId) {
+        <button type="button" class="secondary" (click)="resetForm()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <h3>Existing cards ({{ cards().length }})</h3>
+
+  @if (loading()) {
+    <p>Loading…</p>
+  } @else if (cards().length === 0) {
+    <p class="empty">No cards yet. Add your first one above.</p>
+  } @else {
+    <table class="cards-table">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Answer</th>
+          <th>Deck</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (card of cards(); track card.id) {
+          <tr>
+            <td>{{ card.question }}</td>
+            <td>{{ card.answer }}</td>
+            <td><span class="badge">{{ card.deck }}</span></td>
+            <td class="row-actions">
+              <button type="button" (click)="edit(card)">Edit</button>
+              <button type="button" class="danger" (click)="remove(card)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
